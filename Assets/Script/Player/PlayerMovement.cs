@@ -8,11 +8,11 @@ public class PlayerMovement : MonoBehaviour
     
 
     public void PlayerGoLeft(){
-        transform.Translate(Vector3.left * moveSpeed * Time.deltaTime);
+        transform.Translate(Vector3.left * (moveSpeed / 10) * Time.deltaTime);
         Debug.Log("A Press");
     }
     public void PlayerGoRight(){
-        transform.Translate(Vector3.right * moveSpeed * Time.deltaTime);
+        transform.Translate(Vector3.right * (moveSpeed / 10)* Time.deltaTime);
         Debug.Log("D Press");
     }
 }
