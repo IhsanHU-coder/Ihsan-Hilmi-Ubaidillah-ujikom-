@@ -9,10 +9,12 @@ public class InputManager : MonoBehaviour, IPlayerActions
 {
     public InputSystem_Actions _inputActions;
 
-    [SerializeField]
-    private float moveSpeed = 10;
-
     private Vector2 moveInput;
+
+    [SerializeField]
+    private PlayerMovement _playerMovement;
+    [SerializeField]
+    private ThrowObject _throwObject;
 
     private void Awake()
     {
@@ -26,13 +28,15 @@ public class InputManager : MonoBehaviour, IPlayerActions
         
         if(Keyboard.current.aKey.isPressed)
         {
-            transform.Translate(Vector3.left * moveSpeed * Time.deltaTime);
-            Debug.Log("A Press");
+            _playerMovement.PlayerGoLeft();
         }
         if(Keyboard.current.dKey.isPressed)
         {
-            transform.Translate(Vector3.right * moveSpeed * Time.deltaTime);
-            Debug.Log("D Press");
+            _playerMovement.PlayerGoRight();
+        }
+        if(Keyboard.current.spaceKey.isPressed)
+        {
+            _throwObject.ThrowObjectTrig();
         }
     }
 
