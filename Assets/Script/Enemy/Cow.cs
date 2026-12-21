@@ -15,6 +15,9 @@ public class Cow : EnemyTemplate
 
     void OnTriggerEnter (Collider other)
     {
+        if(other.CompareTag("Luar")){
+            
+        }
         Destroy(enemy);
     }
 

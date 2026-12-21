@@ -14,6 +14,14 @@ public class ThrowObject : MonoBehaviour
 
     private bool doneAttack = false;
 
+    [SerializeField]
+    private AudioSource _audioSource;
+    [SerializeField]
+    private AudioClip _click;
+
+    [SerializeField]
+    private Animator _animator;
+
     public void ThrowObjectTrig()
     {
         if(doneAttack)
@@ -24,6 +32,8 @@ public class ThrowObject : MonoBehaviour
 
     IEnumerator waitAttack()
     {
+        _animator.SetTrigger("Throw");
+        _audioSource.PlayOneShot(_click);
         Instantiate(_objectToThrow, spawnPoint.transform.position, Quaternion.identity);
         yield return new WaitForSeconds(waitSpawn);
         

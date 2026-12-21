@@ -30,9 +30,14 @@ public class InputManager : MonoBehaviour, IPlayerActions
         {
             _playerMovement.PlayerGoLeft();
         }
+        else{
+            _playerMovement._animator.SetBool("isWalk", false);
+        }
         if(Keyboard.current.dKey.isPressed)
         {
             _playerMovement.PlayerGoRight();
+        }else{
+            _playerMovement._animator.SetBool("isWalk", false);
         }
         if(Keyboard.current.spaceKey.isPressed)
         {

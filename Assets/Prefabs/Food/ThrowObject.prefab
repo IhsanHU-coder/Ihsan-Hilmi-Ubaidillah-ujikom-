@@ -49,6 +49,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjectThrowMove
   moveSpeed: 300
   _food: {fileID: 4680882678130520040}
+  _audioSource: {fileID: 0}
+  _clip: {fileID: 8300000, guid: 0c008ee3ee72a4362a35be25fa5de043, type: 3}
 --- !u!65 &5770335977367632571
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -10,15 +10,22 @@ public class ObjectThrowMove : MonoBehaviour
 
     private GameObject _scoreSystem;
     private ScoreSystem _score;
+    [SerializeField]
+    private AudioSource _audioSource;
+
+    [SerializeField]
+    private AudioClip _clip;
 
     private void Start()
     {
         _scoreSystem = GameObject.FindWithTag("ScoreSystem");
         _score = _scoreSystem.GetComponent<ScoreSystem>();
+        _audioSource = _scoreSystem.GetComponent<AudioSource>();
         StartCoroutine(waitDestroy());
     }
     void OnTriggerEnter (Collider other)
     {
+        _audioSource.PlayOneShot(_clip);
         _score.AddScore();
         Destroy(_food);
     }
